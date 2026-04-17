@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Momento</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#ff4d6d);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* corações caindo */
+.heart {
+  position: absolute;
+  top: -10px;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: fall 6s linear infinite;
+  opacity:0.8;
+}
+
+.heart::before,
+.heart::after {
+  content:'';
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:pink;
+  border-radius:50%;
+}
+
+.heart::before { top:-7px; left:0; }
+.heart::after { left:-7px; top:0; }
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(45deg); opacity:0; }
+  50% { opacity:1; }
+  100% { transform: translateY(110vh) rotate(45deg); opacity:0; }
+}
+
+.section {
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  opacity:0;
+  transition:opacity 1s;
+}
+
+.section.active { opacity:1; }
+
+.container {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.3);
+  position: relative;
+}
+
+/* desenhinhos de coração no fundo */
+.container::before {
+  content: "❤ ❤ ❤ ❤ ❤";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  opacity: 0.2;
+}
+
+.container::after {
+  content: "❤ ❤ ❤ ❤ ❤";
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 12px;
+  opacity: 0.2;
+}
+
+.container {
+  background:rgba(0,0,0,0.4);
+  padding:20px;
+  border-radius:20px;
+  max-width:500px;
+}
+
+img, video {
+  width:100%;
+  border-radius:15px;
+  margin-bottom:10px;
+  box-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+button {
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+p { line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="section active" id="s1">
+  <div class="container">
+    <p>Tenho algo pra te mostrar... 💖</p>
+    <button onclick="next(1)">Começar</button>
+  </div>
+</div>
+
+<div class="section" id="s2">
+  <div class="container">
+    <img src="foto1.jpg" loading="lazy" alt="foto">
+    <p>É só um pedacinho do tamanho do meu carinho por você...</p>
+    <button onclick="next(2)">Continuar</button>
+  </div>
+</div>
+
+<div class="section" id="s3">
+  <div class="container">
+    <img src="foto2.jpg" loading="lazy" alt="foto">
+    <p>A vida fica mais leve quando dividida contigo...</p>
+    <button onclick="next(3)">Continuar</button>
+  </div>
+</div>
+
+<div class="section" id="s4">
+  <div class="container">
+    <p>
+      Obrigado por ser meu lugar seguro,<br>
+      meu riso fácil e meu motivo diário 💖
+    </p>
+    <button onclick="next(4)">Quase lá...</button>
+  </div>
+</div>
+
+<div class="section" id="s5">
+  <div class="container">
+    <p>Agora... isso é pra você 🥺</p>
+    <video id="video" muted playsinline loop preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <button onclick="playVideo()">Assistir</button>
+  </div>
+</div>
+
+<div class="section" id="s6">
+  <div class="container">
+    <p>
+      Você é meu hoje, meu amanhã e todos os sonhos 💖<br><br>
+      Estar com você é onde encontro paz 🥺<br>
+      Seu sorriso é meu lugar favorito ✨<br><br>
+      E se for com você, tudo vira eternidade ❤️<br><br>
+      Eu amo 🫵 ♥️
+    </p>
+  </div>
+</div>
+
+<audio id="musica" loop preload="auto">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function typeWriter(el, text, speed=30){
+  let i=0; el.innerHTML='';
+  function t(){ if(i<text.length){ el.innerHTML+=text[i++]; setTimeout(t,speed);} }
+  t();
+}
+
+function next(n){
+  document.getElementById('s'+n).classList.remove('active');
+  const nx=document.getElementById('s'+(n+1));
+  nx.classList.add('active');
+
+  const p=nx.querySelector('p');
+  if(p){ typeWriter(p,p.innerText); }
+}
+
+function playVideo(){
+  const v=document.getElementById('video');
+  v.play();
+}
+
+// garantir funcionamento em todos navegadores
+window.addEventListener('click', ()=>{
+  const audio=document.getElementById('musica');
+  if(audio.paused){ audio.play().catch(()=>{}); }
+});
+
+window.onload=()=>{
+  const first=document.querySelector('#s1 p');
+  typeWriter(first,first.innerText);
+};
+// gerar corações caindo
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=(Math.random()*3+3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
